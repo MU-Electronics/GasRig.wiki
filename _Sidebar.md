@@ -11,7 +11,7 @@ Hardware Guide
 * Flow controllers
 * Valves
 * [Labjack](Labjack)
-* [Pressure sensor](pressure sensor)
+* [Pressure sensor](pressure-sensor)
 * Vacuum sensor
 * PC
 * Other
