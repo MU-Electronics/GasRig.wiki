@@ -9,4 +9,12 @@ Once the wrapper class was created and tested across platform the [Labjack HAL](
 ## WatchDog
 Yet to be implemented into the system is a watch dog timer to ensure that the PC and Labjack are functioning correctly.
 
+## LabJack Hal
+When developing the labjack hal file the following links may come in handy to understand the communication protocol.
+* [All possible functions](https://labjack.com/support/datasheets/u3/Low_Level_Function_Reference/Low_Level_Functions)
+* [Returning / controlling IO](https://labjack.com/support/datasheets/u3/low-level-function-reference/feedback)
+* [Configuring U3](https://labjack.com/support/datasheets/u3/low-level-function-reference/configu3)
+* [Error codes](https://labjack.com/support/datasheets/u3/low-level-function-reference/errorcodes)
+* [Calibrating analogue input reading](https://labjack.com/support/datasheets/u3/low-level-function-reference/calibration-constants)
+
 
