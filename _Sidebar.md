@@ -10,7 +10,7 @@ Hardware Guide
 * Vac station
 * Flow controllers
 * Valves
-* Labjack
+* [Labjack](Labjack)
 * Pressure sensor
 * Vacuum sensor
 * PC
