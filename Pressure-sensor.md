@@ -3,4 +3,4 @@ The pressure sensor used on the gas rig is a Keller PAA-33X with has a range of 
 
 The pressure sensor has 16 bit accuracy and performs polynomial compensation to calculate an accurate pressure taking into account the temperature.
 
-The sensor has both analogue and digital output (RS485) which the rig uses
+The sensor has both analogue and digital output (RS485, which the rig uses). By using the digital bus a more accurate reading is possible.
