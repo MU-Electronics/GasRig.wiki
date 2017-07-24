@@ -2,7 +2,7 @@ Software Guide
 * Testing and Maintenance 
 
 Software Development
-* Compiling for windows
+* [Compiling for distribution (windows)](Compiling-for-distribution-(windows))
 
 Hardware Guide
 * Vac station
