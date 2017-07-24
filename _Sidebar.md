@@ -1,7 +1,7 @@
 [Home](Home)
 
 Software Guide
-* Testing and Maintenance 
+* Testing and Maintenance Mode
 
 Software Development
 * [Compiling for distribution (windows)](Compiling-for-distribution-(windows))
