@@ -32,6 +32,7 @@ cd build
 
 ## Make and build
 Next we will make and build the application from the source for the current OS using Qt 5.9.1 (current stable release at the time of writing).
+
 For MinGW
 ```bash
 "c:\Qt\5.9.1\mingw53_32\bin\qmake.exe" "c:\development\qt\GasRig\GasRig.pro" -r -spec win32-g++ CONFIG+=production
@@ -47,6 +48,7 @@ C:\Program Files\CMake\bin\cmake.exe -f Makefile.Release
 
 ## Dynamically linked DLLs
 Currently the application does not statically link the DLLs (in the future it will), so for now using the Qt tool windeploy to find the relevant DLLs and copy then to the build directory.
+
 For MinGW
 ```bash
 "c:\Qt\5.9.1\mingw53_32\bin\windeployqt" --qmldir "C:\development\qt\GasRig" "C:\development\qt\build-gasRig\release" --release --angle
@@ -55,17 +57,6 @@ For MSVC (include --pdb for debugging support)
 ```bash
 "c:\Qt\5.9.1\msvc2015\bin\windeployqt" --qmldir "C:\development\qt\GasRig" "C:\development\qt\build-GasRig-Desktop_Qt_5_9_1_MSVC2015_32bit-Release\release" --release --angle
 
-```
-
-Some DLLs may be missing so try the below **if you run into any issues**
-``` bash
-copy c:\Qt\5.9.1\mingw53_32\bin\libwinpthread-1.dll C:\development\qt\build-gasRig\release\libwinpthread-1.dll
-copy c:\Qt\5.9.1\mingw53_32\bin\Qt5OpenGL.dll C:\development\qt\build-gasRig\release\Qt5OpenGL.dll
-copy c:\Qt\5.9.1\mingw53_32\bin\Qt5MultimediaQuick_p.dll C:\development\qt\build-gasRig\release\Qt5MultimediaQuick_p.dll
-copy c:\Qt\5.9.1\mingw53_32\bin\Qt5Multimedia.dll C:\development\qt\build-gasRig\release\Qt5Multimedia.dll
-copy c:\Qt\5.9.1\mingw53_32\bin\Qt5Concurrent.dll C:\development\qt\build-gasRig\release\Qt5Concurrent.dll
-copy c:\Qt\5.9.1\mingw53_32\bin\Qt5DesignerComponents.dll C:\development\qt\build-gasRig\release\Qt5DesignerComponents.dll
-copy c:\Qt\5.9.1\mingw53_32\bin\Qt5Designer.dll C:\development\qt\build-gasRig\release\Qt5Designer.dll
 ```
 
 ## Test your new application
