@@ -5,6 +5,7 @@ Software Guide
 
 Software Development
 * [Compiling for distribution (windows)](Compiling-for-distribution-(windows))
+* [Compiling-for-distribution-(linux)](Compiling-for-distribution-(linux))
 
 Hardware Guide
 * Vac station
