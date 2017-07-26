@@ -28,7 +28,7 @@ cd GasRig
 ## Build and make
 Next we will make and build the application from the source for the current OS using Qt 5.9.0 (LTS version of qt at time of writing).
 ```bash
-"/usr/local/Qt-5.9.0/bin/qmake.exe" "/home/electronics/development/qt/GasRig/GasRig.pro" -r -spec linux-g++ CONFIG+=production
+"/usr/local/Qt-5.9.0/bin/qmake" "/home/electronics/development/qt/GasRig/GasRig.pro" -r -spec linux-g++ CONFIG+=production
 
 make -j4 -f Makefile.Release
 ```
