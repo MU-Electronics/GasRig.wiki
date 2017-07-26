@@ -30,7 +30,7 @@ Next we will make and build the application from the source for the current OS u
 ```bash
 "/usr/local/Qt-5.9.0/bin/qmake" "/home/electronics/development/qt/GasRig/GasRig.pro" -r -spec linux-g++ CONFIG+=production
 
-make -j4 -f Makefile.Release
+make -j4 -f Makefile
 ```
 
 ## Dynamically linked DLLs
