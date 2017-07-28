@@ -13,10 +13,10 @@ Ubuntu server is recommended over Ubuntu desktop as the end result will have les
 ## Download Ubuntu Server
 Download Ubuntu Server of your choice from https://www.ubuntu.com/download/alternative-downloads
 
-For this example [http://releases.ubuntu.com/16.04/ubuntu-16.04.2-server-i386.iso.torrent?_ga=2.224532313.2119285373.1501244978-270306373.1500908925](Ubuntu 16.04.2 Server (32-bit)) was used.
+For this example [Ubuntu 16.04.2 Server (32-bit)](http://releases.ubuntu.com/16.04/ubuntu-16.04.2-server-i386.iso.torrent?_ga=2.224532313.2119285373.1501244978-270306373.1500908925) was used.
 
 ## Install Ubuntu
-The following [https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server](link) has a guide to installing Ubuntu server. 
+The following [link](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server) has a guide to installing Ubuntu server. 
 Please ensure on the software step you select 
 * Standard system Utilities
 * OpenSSH server
