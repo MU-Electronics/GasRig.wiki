@@ -41,10 +41,12 @@ sudo usermod -a -G audio $USER
 ```
 
 ## Install gas rig controller
-
+@todo
 
 ## Boot to gas rig
-This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started. As such next we will write a small shell script, begin by make the file
+This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
+### Shell script
+As such next we will write a small shell script, begin by make the file
 ```bash
 sudoedit /opt/kiosk.sh
 ```
@@ -61,5 +63,58 @@ while true; do
   GasRig
 done
 ```
+### Ensure the permissions are correct for the new shell script
+```bash
+sudo chmod +x /opt/kiosk.sh
+```
+###  Load shell at bootup
+Next we need to ensure the new shell script is load on startup run the below
+```bash
+sudoedit /etc/init/kiosk.conf
+```
+Replace it's content with the below
+```bash
+start on (filesystem and stopped udevtrigger)
+stop on runlevel [06]
 
+console output
+emits starting-x
 
+respawn
+
+exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh --
+```
+### Correct permissions for X
+Ensure X has the correct permissions to start, run the below and select anybody.
+```bash
+sudo dpkg-reconfigure x11-common
+```
+## Remove bootup text
+For an end product the bootup text should be removed to do this run the below
+```bash
+sudoedit /etc/default/grub
+```
+Edit the file to ensure it looks like the below
+```bash
+GRUB_DEFAULT=0
+GRUB_HIDDEN_TIMEOUT=0
+GRUB_HIDDEN_TIMEOUT_QUIET=true
+GRUB_TIMEOUT=0
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+```
+Now update the grub
+```bash
+sudo update-grub
+```
+
+## Test
+Run the below to see if the gas rig succesfully loads, or obviously just reboot the PC
+```bash
+sudo start kiosk
+```
+
+## Future reading
+* http://www.omgubuntu.co.uk/2014/07/create-ubuntu-kiosk
+* https://thepcspy.com/read/building-a-kiosk-computer-ubuntu-1404-chrome/
