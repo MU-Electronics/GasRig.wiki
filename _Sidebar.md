@@ -4,7 +4,7 @@ Software Guide
 * [Testing and Maintenance Mode](Testing-and-Maintenance-Mode)
 
 Software Development
-* [Ubuntu-boot-to-gas-rig-controller-software](Ubuntu boot to software)
+* [Ubuntu boot to software](Ubuntu-boot-to-gas-rig-controller-software)
 * [Compiling for distribution (windows)](Compiling-for-distribution-(windows))
 * [Compiling-for-distribution-(linux)](Compiling-for-distribution-(linux))
 
