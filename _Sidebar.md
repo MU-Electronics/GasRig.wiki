@@ -4,6 +4,7 @@ Software Guide
 * [Testing and Maintenance Mode](Testing-and-Maintenance-Mode)
 
 Software Development
+* [Installing Linuxdeployqt Ubuntu](Installing-Linuxdeployqt-Ubuntu)
 * [Ubuntu boot to software](Ubuntu-boot-to-gas-rig-controller-software)
 * [Compiling for distribution (windows)](Compiling-for-distribution-(windows))
 * [Compiling-for-distribution-(linux)](Compiling-for-distribution-(linux))
