@@ -46,7 +46,7 @@ sudo usermod -G audio -a $USER
 ## Boot to gas rig
 This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
 
-### Shell script
+## Shell script
 As such next we will write a small shell script, begin by make the file
 ```bash
 sudo su
@@ -71,7 +71,7 @@ exit
 sudo chmod +x /opt/kiosk.sh
 ```
 ###  Load shell at bootup
-Next we need to ensure the new shell script is load on startup run the below
+Next we need to ensure the new shell script is load on startup run the below to add a service
 ```bash
 sudo su
 nano /lib/systemd/system/kiosk.service
@@ -91,12 +91,25 @@ ExecStart=/bin/sh -ec "exec sudo -u electronics startx /etc/X11/Xsession /opt/ki
 WantedBy=multi-user.target
 ```
 
-### Correct permissions for X
-Ensure X has the correct permissions to start, run the below and select anybody.
+### Reload the daemon
+Now we must reload the daemon so it loads our new service
 ```bash
 systemctl daemon-reload
 systemctl enable kiosk.service
 systemctl start kiosk.service
+```
+
+### Check service is running
+The below commands will help debug any issue with the service.
+```bash
+systemctl list-unit-files | grep enabled
+systemctl | grep running.
+systemctl | grep kiosk.
+``` 
+
+### Correct permissions for X11
+Ensure X11 has the correct permissions to start, run the below and select anybody.
+```bash
 exit
 sudo dpkg-reconfigure x11-common
 ```
