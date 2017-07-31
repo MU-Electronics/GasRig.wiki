@@ -125,6 +125,12 @@ Now update the grub
 sudo update-grub
 ```
 
+## Switch to upstart
+Switch from systemd to upstart
+```bash
+sudo apt-get install upstart-sysv
+```
+
 ## Test
 Run the below to see if the gas rig succesfully loads, or obviously just reboot the PC
 ```bash
