@@ -94,6 +94,9 @@ WantedBy=multi-user.target
 ### Correct permissions for X
 Ensure X has the correct permissions to start, run the below and select anybody.
 ```bash
+systemctl daemon-reload
+systemctl enable kiosk.service
+systemctl start kiosk.service
 exit
 sudo dpkg-reconfigure x11-common
 ```
