@@ -29,7 +29,8 @@ sudo apt install virtualbox-guest-x11
 Run the below if the clipboard still does not work
 ```bash
 killall VBoxClient
-VBoxClient-all
+VBoxClient --clipboard
+VBoxClient --draganddrop
 ```
 
 ## Install addtional software
