@@ -105,6 +105,7 @@ exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh --
 [Unit]
 Description=Main application
 Documentation=github
+After=x11-common.service
 
 [Service]
 User=electronics
