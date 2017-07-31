@@ -21,18 +21,6 @@ Please ensure on the software step you select
 * Standard system Utilities
 * OpenSSH server
 
-### VirtualBox
-Run the below to get the clipboard working
-```bash
-sudo apt install virtualbox-guest-x11
-```
-Run the below if the clipboard still does not work
-```bash
-killall VBoxClient
-VBoxClient --clipboard
-VBoxClient --draganddrop
-```
-
 ## Install addtional software
 To give Ubuntu server the ability to load GUI interface we need to intall some addtional software
 * X: This is the display server
@@ -57,6 +45,7 @@ sudo usermod -G audio -a $USER
 
 ## Boot to gas rig
 This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
+
 ### Shell script
 As such next we will write a small shell script, begin by make the file
 ```bash
@@ -85,22 +74,9 @@ sudo chmod +x /opt/kiosk.sh
 Next we need to ensure the new shell script is load on startup run the below
 ```bash
 sudo su
-nano /etc/init/kiosk.conf
+nano /lib/systemd/system/kiosk.service
 ```
 Replace it's content with the below
-```bash
-start on (filesystem and stopped udevtrigger)
-stop on runlevel [06]
-
-console output
-emits starting-x
-
-respawn
-
-exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh --
-```
-@TODO CHANGE TO SYSTEMD
-/lib/systemd/system/kiosk.service
 ```BASH
 [Unit]
 Description=Main application
@@ -121,6 +97,7 @@ Ensure X has the correct permissions to start, run the below and select anybody.
 exit
 sudo dpkg-reconfigure x11-common
 ```
+
 ## Remove bootup text
 For an end product the bootup text should be removed to do this run the below
 ```bash
