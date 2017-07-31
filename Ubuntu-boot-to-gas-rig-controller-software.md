@@ -62,7 +62,7 @@ openbox-session &
 start-pulseaudio-x11
 
 while true; do
-  ./AppRun
+  ./App/AppRun
 done
 ```
 ### Ensure the permissions are correct for the new shell script
