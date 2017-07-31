@@ -76,7 +76,7 @@ Next we need to ensure the new shell script is load on startup run the below
 sudo su
 nano /lib/systemd/system/kiosk.service
 ```
-Replace it's content with the below
+Replace it's content with the below, [documentation](https://wiki.ubuntu.com/SystemdForUpstartUsers):
 ```BASH
 [Unit]
 Description=Main application
