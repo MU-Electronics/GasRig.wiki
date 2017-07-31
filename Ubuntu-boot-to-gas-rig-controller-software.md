@@ -30,8 +30,8 @@ To give Ubuntu server the ability to load GUI interface we need to intall some a
 
 Run the below to install the above (minus the gas rig controller). Notices the "--no-install-recommends" tag below, this stops additional un-required packages being installed.
 ```bash
-sudo apt update
-sudo apt install --no-install-recommends xorg openbox pulseaudio
+sudo apt-get update
+sudo apt-get install --no-install-recommends xorg openbox pulseaudio
 ```
 
 ## Add user to audio grouop
