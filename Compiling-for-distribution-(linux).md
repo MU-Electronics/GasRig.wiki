@@ -34,9 +34,10 @@ make -j4 -f Makefile
 ```
 
 ## Dynamically linked DLLs
-
-
-
+For this [linuxdeployqt](Installing-Linuxdeployqt-Ubuntu) must be install! run the below
+```bash
+"/usr/local/Qt-5.9.0/bin/linuxdeployqt" "/home/electronics/development/qt/builds/GasRig/GasRig" -qmldir="/home/electronics/development/qt/GasRig/resources/views"
+```
 
 ## Test your new application
 
