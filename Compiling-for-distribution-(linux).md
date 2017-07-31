@@ -38,9 +38,12 @@ For this [linuxdeployqt](Installing-Linuxdeployqt-Ubuntu) must be install! run t
 ```bash
 "/usr/local/Qt-5.9.0/bin/linuxdeployqt" "/home/electronics/development/qt/builds/GasRig/GasRig" -qmldir="/home/electronics/development/qt/GasRig/resources/views"
 ```
+Linuxdeployqt seems to miss xcbglintegrations lib so we'll copy it manually
+```bash
+cp -r /usr/local/Qt-5.9.0/plugins/xcbglintegrations /home/electronics/development/qt/builds/GasRig/plugins/xcbglintegrations
+```
 
 ## Test your new application
-
 Run the below
 ```bash
 ./GasRig
