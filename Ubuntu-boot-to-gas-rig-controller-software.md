@@ -37,7 +37,7 @@ sudo apt-get install --no-install-recommends xorg openbox pulseaudio
 ## Add user to audio grouop
 We now add our usr to the adio group which allows pulse audio to start up and control the sound for applications.
 ```bash
-sudo usermod -a -G audio $USER
+sudo usermod -G audio -a $USER
 ```
 
 ## Install gas rig controller
