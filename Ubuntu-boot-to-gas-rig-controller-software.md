@@ -80,7 +80,6 @@ Replace it's content with the below, [documentation](https://wiki.ubuntu.com/Sys
 ```BASH
 [Unit]
 Description=Main application
-Documentation=github
 After=x11-common.service
 
 [Service]
@@ -106,6 +105,10 @@ systemctl list-unit-files | grep enabled
 systemctl | grep running.
 systemctl | grep kiosk.
 ``` 
+Or reboot the vm and view to startup logs
+```bash
+journalctl -b0 SYSLOG_PID=1
+```
 
 ### Correct permissions for X11
 Ensure X11 has the correct permissions to start, run the below and select anybody.
