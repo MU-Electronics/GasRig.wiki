@@ -85,7 +85,7 @@ After=x11-common.service
 
 [Service]
 User=electronics
-ExecStart=/bin/sh -ec "exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh"
+ExecStart=/bin/sh -ec "exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh -- -nocursor"
 
 [Install]
 WantedBy=multi-user.target
