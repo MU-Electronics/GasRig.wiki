@@ -21,6 +21,17 @@ Please ensure on the software step you select
 * Standard system Utilities
 * OpenSSH server
 
+### VirtualBox
+Run the below to get the clipboard working
+```bash
+sudo apt install virtualbox-guest-x11
+```
+Run the below if the clipboard still does not work
+```bash
+killall VBoxClient
+VBoxClient-all
+```
+
 ## Install addtional software
 To give Ubuntu server the ability to load GUI interface we need to intall some addtional software
 * X: This is the display server
