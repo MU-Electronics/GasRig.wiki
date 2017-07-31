@@ -60,7 +60,8 @@ This next stage will make sure that the gas rig controller program is loaded on 
 ### Shell script
 As such next we will write a small shell script, begin by make the file
 ```bash
-sudoedit /opt/kiosk.sh
+sudo su
+nano /opt/kiosk.sh
 ```
 Then past in the below then press Control+X to exit 
 ```bash
@@ -72,17 +73,19 @@ openbox-session &
 start-pulseaudio-x11
 
 while true; do
-  GasRig
+  ./AppRun
 done
 ```
 ### Ensure the permissions are correct for the new shell script
 ```bash
+exit
 sudo chmod +x /opt/kiosk.sh
 ```
 ###  Load shell at bootup
 Next we need to ensure the new shell script is load on startup run the below
 ```bash
-sudoedit /etc/init/kiosk.conf
+sudo su
+nano /etc/init/kiosk.conf
 ```
 Replace it's content with the below
 ```bash
@@ -99,12 +102,13 @@ exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh --
 ### Correct permissions for X
 Ensure X has the correct permissions to start, run the below and select anybody.
 ```bash
+exit
 sudo dpkg-reconfigure x11-common
 ```
 ## Remove bootup text
 For an end product the bootup text should be removed to do this run the below
 ```bash
-sudoedit /etc/default/grub
+nano /etc/default/grub
 ```
 Edit the file to ensure it looks like the below
 ```bash
