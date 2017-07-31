@@ -99,6 +99,21 @@ respawn
 
 exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh --
 ```
+@TODO CHANGE TO SYSTEMD
+/lib/systemd/system/kiosk.service
+```BASH
+[Unit]
+Description=Main application
+Documentation=github
+
+[Service]
+User=electronics
+ExecStart=/bin/sh -ec "exec sudo -u electronics startx /etc/X11/Xsession /opt/kiosk.sh"
+
+[Install]
+WantedBy=multi-user.target
+```
+
 ### Correct permissions for X
 Ensure X has the correct permissions to start, run the below and select anybody.
 ```bash
