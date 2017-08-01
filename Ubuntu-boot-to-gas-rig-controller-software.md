@@ -104,7 +104,7 @@ openbox-session &
 start-pulseaudio-x11
 
 while true; do
-  ./App/AppRun
+  /opt/app/GasRig
 done
 ```
 ### Ensure the permissions are correct for the new shell script
