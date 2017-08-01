@@ -178,7 +178,7 @@ GRUB_GFXMODE=1280x1014
 Now to set the splash reolution
 ```bash
 sudo gedit /etc/grub.d/00_header
-``
+```
 Find (control + ^ + w to find)
 > set gfxmode=${GRUB_GFXMODE}
 
