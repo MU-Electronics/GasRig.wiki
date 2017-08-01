@@ -53,7 +53,21 @@ sudo usermod -G audio -a $USER
 ```
 
 ## Install gas rig controller
-@todo
+Place the compiled gasrig software files in
+>opt/app
+Then set the correct ownership
+```bash
+sudo chown danilo /home/danilo/Desktop
+```
+## Install Labjack Driver
+Now we need to install the labjack drivers by running the below
+```bash
+sudo apt-get install libusb-1.0-0-dev build-essential unzip
+wget https://github.com/labjack/exodriver/archive/master.zip
+unzip master.zip -d exodriver
+cd exodriver/exodriver-master
+sudo ./install.sh
+```
 
 ## Boot to gas rig
 This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
