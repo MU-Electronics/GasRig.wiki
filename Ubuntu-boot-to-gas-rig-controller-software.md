@@ -55,6 +55,13 @@ sudo usermod -G audio -a $USER
 ## Install gas rig controller
 Place the compiled gasrig software files in
 >opt/app
+```bash
+sudo su
+mkdir /opt/app
+cp -r /media/sf_ubuntu_build/GasRig/* /opt/app
+exit
+```
+
 Then set the correct ownership
 ```bash
 sudo chown -R electronics:electronics /opt/app/
