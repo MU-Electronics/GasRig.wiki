@@ -57,7 +57,7 @@ Place the compiled gasrig software files in
 >opt/app
 Then set the correct ownership
 ```bash
-sudo chown danilo /home/danilo/Desktop
+sudo chown -R electronics:electronics /opt/app/
 ```
 ## Install Labjack Driver
 Now we need to install the labjack drivers by running the below
