@@ -29,6 +29,8 @@ mount /dev/cdrom /mnt
 cd /mnt
 ./VBoxLinuxAdditions.run
 reboot
+sudo usermod --append --groups vboxsf electronics
+
 ```
 
 ## Install addtional software
