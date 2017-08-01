@@ -173,7 +173,19 @@ GRUB_TIMEOUT=0
 GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
 GRUB_CMDLINE_LINUX=""
+GRUB_GFXMODE=1280x1014
 ```
+Now to set the splash reolution
+```bash
+sudo gedit /etc/grub.d/00_header
+``
+Find (control + ^ + w to find)
+> set gfxmode=${GRUB_GFXMODE}
+
+Add the below to the bottom 
+>set gfxpayload=keep
+
+
 Now update the grub
 ```bash
 sudo update-grub
