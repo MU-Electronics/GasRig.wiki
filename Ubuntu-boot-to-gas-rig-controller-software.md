@@ -21,6 +21,16 @@ Please ensure on the software step you select
 * Standard system Utilities
 * OpenSSH server
 
+## Virtualbox
+If your using Virtualbox i advise installing the guest addtions. To do this select "Devices" -> "Insert guest addtions cd"
+Then run the below
+```bash
+mount /dev/cdrom /mnt
+cd /mnt
+./VBoxLinuxAdditions.run
+reboot
+```
+
 ## Install addtional software
 To give Ubuntu server the ability to load GUI interface we need to intall some addtional software
 * X: This is the display server
