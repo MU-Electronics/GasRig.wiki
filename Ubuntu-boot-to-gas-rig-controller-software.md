@@ -55,14 +55,23 @@ sudo usermod -G audio -a $USER
 ## Install gas rig controller
 Place the compiled gasrig software files in
 >opt/app
+Make the app folder and give permissions
 ```bash
 sudo su
 mkdir /opt/app
-cp -r /media/sf_ubuntu_build/GasRig/* /opt/app
+sudo chown -R electronics:electronics /opt/app/
 exit
 ```
+**Copy files from mounted drive**
+```bash
+cp -r /media/sf_ubuntu_build/GasRig/* /opt/app
+```
+**Remote application upload to gas rig pc**
+```bash
+scp -rp /Users/sammottley/Development/qt/GasRig/ubuntu_build/GasRig/* electronics@130.88.237.74:/opt/app
+``
 
-Then set the correct ownership
+Then set the correct ownership of new files is necessary
 ```bash
 sudo chown -R electronics:electronics /opt/app/
 ```
