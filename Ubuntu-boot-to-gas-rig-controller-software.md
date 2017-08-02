@@ -303,3 +303,4 @@ sudo systemctl start kiosk.service
 ## Future reading
 * http://www.omgubuntu.co.uk/2014/07/create-ubuntu-kiosk
 * https://thepcspy.com/read/building-a-kiosk-computer-ubuntu-1404-chrome/
+* https://ask.fedoraproject.org/en/question/8301/how-do-i-change-my-monitors-resolution/
