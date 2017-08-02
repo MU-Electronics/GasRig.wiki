@@ -103,6 +103,24 @@ Now reboot the PC
 reboot
 ```
 
+### Calibrate the touchscreen
+Run the below
+```bash
+sudo apt-get install xinput-calibrator
+```
+
+Run xinput calivrator to find X,Y coordinates 
+```bash
+sudo su
+xinput_calibrator --output-type xinput
+exit
+```
+
+Update X.org with the coordinates
+```bash
+sudo nano /usr/share/X11/xorg.conf.d/10-evdev.conf
+```
+
 ## Boot to gas rig
 This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
 
