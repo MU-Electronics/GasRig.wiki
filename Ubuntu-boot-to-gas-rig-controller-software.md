@@ -85,6 +85,24 @@ cd exodriver/exodriver-master
 sudo ./install.sh
 ```
 
+## Install LCD touchscreen driver
+To support the touch screen installed on the gas rig run the following
+```bash
+wget http://www.eeti.com.tw/touch_driver/Linux/20151022/eGTouch_v2.5.5814.L-x.tar.gz
+mkdir touchscreen
+tar xf "eGTouch_v2.5.5814.L-x.tar.gz" -C /home/electronics/touchscreen
+cd "touchscreen/eGTouch_v2.5.5814.L-x"
+sudo su
+./setup.sh
+```
+Select when asked
+> Y; 2; 1;
+
+Now reboot the PC
+```bash
+reboot
+```
+
 ## Boot to gas rig
 This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
 
