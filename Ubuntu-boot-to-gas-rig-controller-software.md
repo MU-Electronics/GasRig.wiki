@@ -85,42 +85,6 @@ cd exodriver/exodriver-master
 sudo ./install.sh
 ```
 
-## Install LCD touchscreen driver
-To support the touch screen installed on the gas rig run the following
-```bash
-wget http://www.eeti.com.tw/touch_driver/Linux/20151022/eGTouch_v2.5.5814.L-x.tar.gz
-mkdir touchscreen
-tar xf "eGTouch_v2.5.5814.L-x.tar.gz" -C /home/electronics/touchscreen
-cd "touchscreen/eGTouch_v2.5.5814.L-x"
-sudo su
-./setup.sh
-```
-Select when asked
-> Y; 2; 1;
-
-Now reboot the PC
-```bash
-reboot
-```
-
-### Calibrate the touchscreen
-Run the below
-```bash
-sudo apt-get install xinput-calibrator
-```
-
-Run xinput calivrator to find X,Y coordinates 
-```bash
-sudo su
-xinput_calibrator --output-type xinput
-exit
-```
-
-Update X.org with the coordinates
-```bash
-sudo nano /usr/share/X11/xorg.conf.d/10-evdev.conf
-```
-
 ## Boot to gas rig
 This next stage will make sure that the gas rig controller program is loaded on bootup. We can only load the gas rig controller once X has started.
 
@@ -226,6 +190,84 @@ Now update the grub
 ```bash
 sudo update-grub
 ```
+
+## Install LCD touchscreen driver
+To support the touch screen installed on the gas rig run the following
+```bash
+wget http://www.eeti.com.tw/touch_driver/Linux/20151022/eGTouch_v2.5.5814.L-x.tar.gz
+mkdir touchscreen
+tar xf "eGTouch_v2.5.5814.L-x.tar.gz" -C /home/electronics/touchscreen
+cd "touchscreen/eGTouch_v2.5.5814.L-x"
+sudo su
+./setup.sh
+```
+Select when asked
+> Y; 2; 1;
+
+Now reboot the PC
+```bash
+reboot
+```
+
+### Calibrate the touchscreen
+Run the below
+```bash
+sudo apt-get install xinput-calibrator
+```
+
+Run xinput calivrator to find X,Y coordinates 
+```bash
+sudo su
+xinput_calibrator --output-type xinput
+exit
+```
+
+Update X.org with the coordinates
+```bash
+sudo nano /usr/share/X11/xorg.conf.d/10-evdev.conf
+```
+
+## Fix monitor resolution
+Run the below
+```bash
+sudo nano /usr/share/X11/xorg.conf.d/40-monitor.conf
+```
+Past in the below
+```
+Section "Monitor"
+  Identifier  "VGA1"
+  Option      "PreferredMode" "1280x1024"
+EndSection
+```
+
+Run the below
+```bash
+sudo nano /usr/share/X11/xorg.conf.d/30-graphic.conf
+```
+Past in the below
+```
+Section "Device"
+    Identifier      "Intel Integrated"
+    Driver          "intel"
+EndSection
+```
+
+Run the below
+```bash
+sudo nano /usr/share/X11/xorg.conf.d/50-screen.conf
+```
+Past in the below
+```
+Section "Screen"
+    Identifier      "Default Screen"
+    DefaultDepth  24
+    SubSection "Display"
+            Depth          24
+            Modes         "1280x1024"  "1024x768"   "640x480"
+    EndSubSection
+EndSection
+```
+
 
 ## Test
 Run the below to see if the gas rig succesfully loads, or obviously just reboot the PC
