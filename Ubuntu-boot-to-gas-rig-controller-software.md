@@ -268,6 +268,31 @@ Section "Screen"
 EndSection
 ```
 
+Now we need to add the persistent new modeline. Run the below
+```bash
+cvt 1280 1024
+```
+The output will be similar to the below
+> # 1280x1024 59.89 Hz (CVT 1.31M4) hsync: 63.67 kHz; pclk: 109.00 MHz
+> Modeline "1280x1024_60.00"  109.00  1280 1368 1496 1712  1024 1027 1034 1063 -hsync +vsync
+
+Run the below
+```bash
+/usr/share/X11/xorg.conf.d/40-monitor.conf
+```
+Past in the below with your mode line
+```
+Section "Monitor"
+  Identifier  "VGA1"
+  Modeline   "1280x1024_60.00"  109.00  1280 1368 1496 1712  1024 1027 1034 1063 -hsync +vsync
+  Option      "PreferredMode" "1280x1024_60.00"
+EndSection
+```
+
+Run the below to reboot the PC
+```bash
+sudo reboot
+```
 
 ## Test
 Run the below to see if the gas rig succesfully loads, or obviously just reboot the PC
