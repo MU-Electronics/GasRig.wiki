@@ -3,7 +3,7 @@ This article will guide one through the process of compiling the gas rig softwar
 
 Note: The gas rig software will run across platform (windows, macOs, linux)
 
-##Update the source code
+## Update the source code
 
 Run the below which the directory of where you store your source code
 
