@@ -5,7 +5,7 @@ Software Guide
 
 Software Development
 * [Installing Linuxdeployqt Ubuntu](Installing-Linuxdeployqt-Ubuntu)
-* [Ubuntu boot to software](Ubuntu-boot-to-gas-rig-controller-software)
+* [Ubuntu boot to software (X11)](Ubuntu-boot-to-gas-rig-controller-software-(X11))
 * [Compiling-for-distribution-(linux)](Compiling-for-distribution-(linux))
 * [Compiling for distribution (windows)](Compiling-for-distribution-(windows))
 
