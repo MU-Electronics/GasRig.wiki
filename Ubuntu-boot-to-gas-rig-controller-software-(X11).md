@@ -1,4 +1,4 @@
-# Ubuntu boot to gas rig software
+# Ubuntu boot to gas rig software using X11
 The PC used in the gas rig is a embedded PC that yes does support windows xp and 7 but the graphic driver on windows 7 when under any kind of strain can cause crashing of programs and even blue screens.
 
 A more professional and reliable method of running the gas rig controller on a low power PC is to us a minimal install of Ubuntu Server and install the necessary window manager to load the gas rig GUI.
